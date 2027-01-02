@@ -32,5 +32,5 @@ A merge to `main` deploys nothing. This repository is public, so never commit a 
 ## Traps
 
 - The CLI exits 1 after a successful command: its cleanup calls `__aexit__()` without arguments. Check the output, not the exit code.
-- In the UI, List Tools, List Resources and Ping hang, because `stdio_client` never finishes closing when used with `async with`.
+- In the UI, chat, List Tools, List Resources and Ping never finish, because `stdio_client` never finishes closing when used with `async with`.
 - `README.md` lists older defaults and omits Anthropic; `uv run --frozen mcp-cli --help` is current.
